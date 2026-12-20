@@ -1,0 +1,8 @@
+{
+  "scope": "Debezium 变更信封解包器，校验 op(c/u/d/r) 与 before/after 载荷存在性契约，映射为统一记录或墓碑。",
+  "domain": "操作码 c/u/d/r/x 与 before/after 存在组合共 20 组信封解包。",
+  "mutant": [
+    "    if op == 117 && (!has_before || !has_after) {",
+    "    if op == 117 && (!has_before && !has_after) {"
+  ]
+}
