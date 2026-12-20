@@ -1,6 +1,6 @@
 # k-etl-debezium
 
-K0748 · 变更信封映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0748 · 变更信封映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Debezium 变更信封解包器，校验 op(c/u/d/r) 与 before/after 载荷存在性契约，映射为统一记录或墓碑。
 
@@ -11,7 +11,7 @@ Debezium 变更信封解包器，校验 op(c/u/d/r) 与 before/after 载荷存�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_debezium;`：
 
 ```sh
-k add kense-labs/k-etl-debezium --version "^0.1.0"
+k add kense-labs/k-etl-debezium --version "^0.1.1"
 k lock
 k audit
 ```
