@@ -1,7 +1,7 @@
 namespace etl_debezium;
 
 import std;
-import .internal.core;
+import .internal.etl_debezium_core;
 
 struct UnwrappedRow {
     ok:           bool = false,
@@ -17,7 +17,7 @@ fn debezium_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn unwrap_event(op: u8, has_before: bool, before_val: i64, has_after: bool, after_val: i64) -> UnwrappedRow {
-    if core::is_create_or_read(op) {
+    if etl_debezium_core::is_create_or_read(op) {
         if !has_after { return UnwrappedRow { ok: false, rc: 2, .. }; }
         return UnwrappedRow { ok: true, rc: 0, is_tombstone: false, value: after_val };
     }

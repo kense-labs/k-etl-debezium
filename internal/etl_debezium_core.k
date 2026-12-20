@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_debezium_core;
 
 import std;
 
