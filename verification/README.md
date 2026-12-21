@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `9ce20e704a21f3ac59d5e5a2fb2eefbe6bf02773`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b91c07906af1975e63157e8eff3c52e226257d24`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Debezium 变更信封解包器，校验 op(c/u/d/r) 与 before/after 载荷存在性契约，映射为统一记录或墓碑。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 7 个，为假的有 13 个。
 - 输入边界为操作码 c/u/d/r/x 与 before/after 存在组合共 20 组信封解包。
