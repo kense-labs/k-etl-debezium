@@ -10,13 +10,13 @@ struct UnwrappedRow {
     value:        i64  = 0,
 }
 
-fn debezium_diagnostic(rc: i64) -> const u8[:] {
+inline fn debezium_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown Debezium op code"; }
     return "missing required before/after envelope payload";
 }
 
-fn unwrap_event(op: u8, has_before: bool, before_val: i64, has_after: bool, after_val: i64) -> UnwrappedRow {
+inline fn unwrap_event(op: u8, has_before: bool, before_val: i64, has_after: bool, after_val: i64) -> UnwrappedRow {
     if etl_debezium_core::is_create_or_read(op) {
         if !has_after { return UnwrappedRow { ok: false, rc: 2, .. }; }
         return UnwrappedRow { ok: true, rc: 0, is_tombstone: false, value: after_val };
